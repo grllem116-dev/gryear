@@ -1,1 +1,175 @@
-
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fce4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<title>2026 곰른정산</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee9e1;color:#27231f;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}main{max-width:900px;margin:auto;padding:40px 22px 60px}header{text-align:center;margin-bottom:30px}h1{margin:0;font-size:clamp(28px,6vw,42px);letter-spacing:-.07em;font-weight:900}header p{margin:5px 0 0;font-size:12px;letter-spacing:.16em;color:#766b60}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.form{background:#fffaf4;border:1px solid #d8cfc4;padding:22px;border-radius:4px}.field{display:block;margin-bottom:18px}.field span{display:block;font-weight:750;margin-bottom:6px;font-size:14px}.field textarea{display:block;width:100%;border:1px solid #d5cbbf;border-radius:4px;background:#fffdfa;color:inherit;padding:11px;min-height:60px;resize:vertical;font:inherit;font-size:16px}.field textarea:focus{outline:2px solid #8b7161;outline-offset:1px}.choices{border:0;margin:5px 0 20px;padding:0}.choices legend{font-size:14px;font-weight:750;margin-bottom:8px}.options{display:flex;gap:10px}.options label{position:relative;flex:1;cursor:pointer}.options input{position:absolute;opacity:0}.options span{display:block;padding:10px 4px;border:1px solid #d5cbbf;text-align:center;background:#fffdfa;border-radius:4px;font-weight:700}.options input:checked+span{background:#2e2823;border-color:#2e2823;color:#fff}.options input:focus-visible+span{outline:2px solid #8b7161;outline-offset:2px}button{width:100%;font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:4px;padding:13px;background:#312a25;color:#fff}button:hover{background:#544337}button:focus-visible{outline:3px solid #ad8672;outline-offset:3px}.paper{position:relative;background:#fffdf8;filter:drop-shadow(0 6px 10px #5e504321);padding:0 0 12px;clip-path:polygon(0 0,100% 0,100% 100%,98% calc(100% - 7px),96% 100%,94% calc(100% - 7px),92% 100%,90% calc(100% - 7px),88% 100%,86% calc(100% - 7px),84% 100%,82% calc(100% - 7px),80% 100%,78% calc(100% - 7px),76% 100%,74% calc(100% - 7px),72% 100%,70% calc(100% - 7px),68% 100%,66% calc(100% - 7px),64% 100%,62% calc(100% - 7px),60% 100%,58% calc(100% - 7px),56% 100%,54% calc(100% - 7px),52% 100%,50% calc(100% - 7px),48% 100%,46% calc(100% - 7px),44% 100%,42% calc(100% - 7px),40% 100%,38% calc(100% - 7px),36% 100%,34% calc(100% - 7px),32% 100%,30% calc(100% - 7px),28% 100%,26% calc(100% - 7px),24% 100%,22% calc(100% - 7px),20% 100%,18% calc(100% - 7px),16% 100%,14% calc(100% - 7px),12% 100%,10% calc(100% - 7px),8% 100%,6% calc(100% - 7px),4% 100%,2% calc(100% - 7px),0 100%)}canvas{display:block;width:100%;height:auto}.preview{min-width:0}.preview h2{font-size:13px;font-weight:700;color:#766b60;margin:0 0 8px}.preview button{margin-top:16px}.note{text-align:center;font-size:12px;color:#766b60;margin:10px 0 0}.secondary{background:transparent;border:1px solid #bfb2a4;color:#312a25;margin-top:9px}.secondary:hover{background:#e5dbcf}.status{font-size:12px;text-align:center;color:#766b60;min-height:1.6em;margin:8px 0 0}@media(max-width:680px){main{padding:25px 14px 45px;max-width:480px}.layout{grid-template-columns:1fr;gap:25px}.form{padding:18px}header{margin-bottom:22px}}
+/* Pastel stationery */
+:root{--bg:#fce6ef;--card:#fff6fa;--ink:#75455d;--muted:#ad6e8b;--edge:#efc5d7;--accent:#d973a0;--accent-hover:#b95180;--paper:#fff4f8;--input:#fffafd}
+body[data-theme="sky"]{--bg:#e5f3ff;--card:#f5fbff;--ink:#42647d;--muted:#7096b6;--edge:#bed9f0;--accent:#6fa9d6;--accent-hover:#4d8aba;--paper:#f3faff;--input:#fcfeff}
+body{background:var(--bg);color:var(--ink);font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;transition:background .2s}
+main{max-width:880px}h1{font-weight:400;letter-spacing:-.04em;color:var(--ink);font-size:clamp(36px,7vw,52px)}header p{color:var(--muted);font-size:13px;letter-spacing:.12em}
+.form{background:var(--card);border:2px solid var(--edge);border-radius:20px;padding:24px;box-shadow:0 8px 20px #00000006}
+.field span,.choices legend{font-weight:400;font-size:17px}.field textarea{border:1.5px solid var(--edge);background:var(--input);border-radius:12px;color:var(--ink);min-height:68px}.field textarea::placeholder{color:var(--muted);opacity:.65}.field textarea:focus{outline:2px solid var(--accent)}
+.options span{background:var(--input);border:1.5px solid var(--edge);border-radius:100px;color:var(--ink);font-weight:400}
+.options input:checked+span{background:var(--accent);border-color:var(--accent);color:white}.options input:focus-visible+span,button:focus-visible{outline-color:var(--accent)}
+button{background:var(--accent);border-radius:100px;font-size:18px;font-weight:400;box-shadow:0 4px 0 var(--edge)}button:hover{background:var(--accent-hover)}.paper{background:var(--paper);filter:drop-shadow(0 6px 10px #00000012)}
+.preview h2,.status{color:var(--muted);font-weight:400;font-size:15px}.status{font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.theme-picker{display:flex;justify-content:center;gap:10px;margin-top:18px}.theme-choice{display:flex;align-items:center;justify-content:center;width:auto;gap:7px;padding:8px 17px;border:2px solid transparent;background:#fff;color:#7b5872;font-size:15px;box-shadow:none}.theme-choice:hover{background:#fff}.theme-choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 2px 0 var(--edge)}.theme-choice::before{content:"";width:15px;height:15px;border-radius:50%;background:#f3b9d1}.theme-choice[data-color="sky"]::before{background:#b7dcf5}
+@media(max-width:680px){.form{padding:18px}header{margin-bottom:24px}}
+/* The issued receipt is shown only after drawing. */
+main{max-width:520px}.layout{grid-template-columns:minmax(0,1fr);gap:24px}
+[hidden]{display:none!important}
+.theme-picker{gap:14px;margin-top:14px}.theme-choice{width:54px;height:54px;padding:0;border:2px solid transparent;border-radius:50%;background:#fff;box-shadow:none;font:37px/1 sans-serif;display:grid;place-items:center;color:#e69abb}.theme-choice::before{display:none}.theme-choice[data-color="sky"]{color:#87bde5}.theme-choice[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--edge)}.theme-choice:hover{background:#fff}.theme-choice span{transform:translateY(-1px)}
+#receipt-image{width:100%;height:auto;display:block}
+</style>
+</head>
+<body data-theme="pink">
+<main>
+<header><h1>2026 곰른정산</h1><p>YEAR-END RECEIPT</p><div class="theme-picker" aria-label="영수증 색상"><button type="button" class="theme-choice" data-color="pink" aria-pressed="true" aria-label="분홍색"><span aria-hidden="true">♥</span></button><button type="button" class="theme-choice" data-color="sky" aria-pressed="false" aria-label="하늘색"><span aria-hidden="true">♥</span></button></div></header>
+<div class="layout">
+<form class="form" id="form">
+<label class="field"><span>올해 가장 사랑했던 베스트 OTP</span><textarea id="otp" maxlength="160" placeholder="나의 베스트 OTP"></textarea></label>
+<label class="field"><span>올해 쓴 곰른</span><textarea id="written" maxlength="250" placeholder="올해 쓴 작품 또는 편수"></textarea></label>
+<label class="field"><span>올해의 곰른</span><textarea id="gom" maxlength="250" placeholder="올해의 곰른"></textarea></label>
+<label class="field"><span>올해 가장 사랑했던 포타</span><textarea id="pota" maxlength="250" placeholder="작품명 또는 작가명"></textarea></label>
+<fieldset class="choices"><legend>2027년에도 사랑해 주시겠습니까?</legend><div class="options"><label><input type="radio" name="love" value="YES" checked><span>YES</span></label><label><input type="radio" name="love" value="무조건 YES"><span>무조건 YES</span></label></div></fieldset>
+<button type="submit">영수증 발급하기</button>
+</form>
+<section class="preview" id="preview" hidden>
+<div class="paper"><canvas id="receipt" hidden></canvas><img id="receipt-image" alt="발급된 2026 곰른정산 영수증"></div>
+<button id="save" type="button" disabled>이미지 저장하기</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+</div>
+</main>
+<script>
+const canvas=document.getElementById('receipt'),ctx=canvas.getContext('2d');
+const fields=[['올해 가장 사랑했던 베스트 OTP','otp'],['올해 쓴 곰른','written'],['올해의 곰른','gom'],['올해 가장 사랑했던 포타','pota']];
+const form=document.getElementById('form'),status=document.getElementById('status'),result=document.getElementById('preview'),resultImage=document.getElementById('receipt-image');
+let issuedPng='';
+function clearIssued(){result.hidden=true;issuedPng='';document.getElementById('save').disabled=true;status.textContent=''}
+// 공개 GitHub Pages 저장소의 사진 파일명을 자동으로 읽습니다.
+// photos 폴더가 있으면 그 안의 이미지를 우선 사용합니다. 파일명은 자유입니다.
+const FALLBACK_FILES=Array.from({length:20},(_,i)=>'./photo'+(i+1)+'.jpg').concat('./photo.jpg');
+const IMAGE_PATTERN=/\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+let photoListPromise=null,photoListError=false;
+function imagePaths(items,prefix=''){
+ return items.filter(item=>item.type==='file'&&IMAGE_PATTERN.test(item.name)).map(item=>'./'+prefix+encodeURIComponent(item.name));
+}
+async function githubContents(owner,repo,path=''){
+ const endpoint='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/'+path;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+ try{
+  const response=await fetch(endpoint,{signal:controller.signal});
+  if(!response.ok)throw new Error('GitHub photo list '+response.status);
+  const list=await response.json();if(!Array.isArray(list))throw new Error('Invalid photo list');
+  return list;
+ }finally{clearTimeout(timeout)}
+}
+async function discoverPhotos(){
+ const hostname=location.hostname.toLowerCase();
+ if(!hostname.endsWith('.github.io'))return FALLBACK_FILES;
+ const owner=hostname.slice(0,-'.github.io'.length);
+ const parts=location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+ const repo=parts[0]&&!/\.html?$/i.test(parts[0])?parts[0]:owner+'.github.io';
+ try{
+  const root=await githubContents(owner,repo);
+  if(root.some(item=>item.type==='dir'&&item.name==='photos')){
+   const folder=await githubContents(owner,repo,'photos');
+   const images=imagePaths(folder,'photos/');if(images.length)return images;
+  }
+  return imagePaths(root);
+ }catch(err){photoListError=true;return FALLBACK_FILES}
+}
+function getPhotoFiles(){
+ if(!photoListPromise)photoListPromise=discoverPhotos();return photoListPromise;
+}
+const badPhotos=new Set();
+const cache=new Map();
+let photo=null,hasPhoto=false,lastPhoto='',issuing=false;
+function loadPhoto(src){
+ if(cache.has(src))return Promise.resolve(cache.get(src));
+ return new Promise(resolve=>{
+  const img=new Image();let settled=false;
+  const finish=(result)=>{if(settled)return;settled=true;clearTimeout(timer);if(result)cache.set(src,result);resolve(result)};
+  const timer=setTimeout(()=>finish(null),4000);
+  img.onload=()=>finish(img.naturalWidth?img:null);
+  img.onerror=()=>{badPhotos.add(src);finish(null)};
+  img.src=src;
+ });
+}
+async function pickPhoto(){
+ const files=await getPhotoFiles();
+ const candidates=files.filter(src=>!badPhotos.has(src)&&src!==lastPhoto);
+ for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+ // 세 장씩 탐색하되, 무작위 순서에서 가장 먼저 성공한 사진을 선택합니다.
+ for(let i=0;i<candidates.length;i+=3){
+  const batch=candidates.slice(i,i+3),images=await Promise.all(batch.map(loadPhoto));
+  const hit=images.findIndex(Boolean);
+  if(hit!==-1){photo=images[hit];lastPhoto=batch[hit];hasPhoto=true;return true}
+ }
+ if(lastPhoto&&cache.has(lastPhoto)){photo=cache.get(lastPhoto);hasPhoto=true;return true}
+ photo=null;hasPhoto=false;return false;
+}
+const W=640,P=48,font='Jua,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+const palettes={pink:{ink:'#75455d',paper:'#fff4f8',muted:'#ae7691',line:'#dea8c3',photo:'#f8dce8',accent:'#d973a0'},sky:{ink:'#42647d',paper:'#f3faff',muted:'#7096b6',line:'#a9cce7',photo:'#dceefa',accent:'#6fa9d6'}};
+let palette=palettes.pink,ink=palette.ink,paper=palette.paper;
+document.querySelectorAll('.theme-choice').forEach(button=>button.addEventListener('click',()=>{
+ const color=button.dataset.color;document.body.dataset.theme=color;palette=palettes[color];ink=palette.ink;paper=palette.paper;
+ document.querySelectorAll('.theme-choice').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));clearIssued();
+}));
+function setFont(size,weight=400){ctx.font='400 '+size+'px '+font}
+function wrap(str,maxWidth){
+ const out=[];for(const para of str.split(/\r?\n/)){let line='';for(const ch of Array.from(para)){if(line&&ctx.measureText(line+ch).width>maxWidth){out.push(line);line=ch===' '?'':ch}else line+=ch}out.push(line||' ')}return out;
+}
+function text(t,x,y,size,weight=400,align='left',color=ink){setFont(size,weight);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='top';ctx.fillText(t,x,y)}
+function rule(y){ctx.strokeStyle=palette.line;ctx.lineWidth=2.5;ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(P,y);ctx.lineTo(W-P,y);ctx.stroke();ctx.setLineDash([])}
+function draw(){
+ setFont(30,600);
+ const values=fields.map(([label,id])=>({label,lines:wrap(document.getElementById(id).value.trim()||'—',W-2*P)}));
+ const picH=hasPhoto?Math.min(390,Math.max(180,(W-2*P)*photo.naturalHeight/photo.naturalWidth)):260;
+ const H=Math.ceil(140+picH+48+values.reduce((sum,v)=>sum+85+v.lines.length*42,0)+245);
+ canvas.width=W*2;canvas.height=H*2;ctx.scale(2,2);
+ ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+ text('2026 곰른정산',W/2,37,56,400,'center');
+ for(const x of [P+8,W-P-8]){ctx.save();ctx.translate(x,63);ctx.fillStyle=palette.accent;ctx.beginPath();ctx.moveTo(0,11);ctx.bezierCurveTo(-4,7,-16,-1,-10,-8);ctx.bezierCurveTo(-6,-13,-1,-9,0,-5);ctx.bezierCurveTo(1,-9,6,-13,10,-8);ctx.bezierCurveTo(16,-1,4,7,0,11);ctx.fill();ctx.restore()}
+ text('YEAR-END RECEIPT',W/2,100,18,600,'center',palette.muted);
+ let y=140;
+ if(hasPhoto){const scale=Math.min((W-2*P)/photo.naturalWidth,picH/photo.naturalHeight),iw=photo.naturalWidth*scale,ih=photo.naturalHeight*scale;ctx.drawImage(photo,(W-iw)/2,y+(picH-ih)/2,iw,ih)}
+ else{ctx.fillStyle=palette.photo;ctx.fillRect(P,y,W-2*P,picH);text('PHOTO',W/2,y+picH/2-14,22,500,'center',palette.muted)}
+ y+=picH+26;rule(y);y+=28;
+ for(const field of values){text(field.label,P,y,23,700,'left',palette.muted);y+=40;for(const line of field.lines){text(line,P,y,30,600);y+=42}y+=38;}
+ rule(y);y+=26;
+ text('2027년에도 사랑해 주시겠습니까?',W/2,y,27,700,'center');y+=49;
+ const selected=form.elements.love.value;
+ const options=['YES','무조건 YES'];for(let i=0;i<2;i++){const x=i===0?W/2-116:W/2+116;const sel=selected===options[i];text((sel?'☑ ':'□ ')+options[i],x,y,28,sel?900:500,'center')}
+ y+=62;
+ let x=P;let seed=2026;while(x<W-P){seed=(seed*1664525+1013904223)>>>0;let bw=1+seed%5;ctx.fillStyle=ink;ctx.fillRect(x,y,Math.min(bw,W-P-x),47);x+=bw+2+(seed%3)}
+ text('2026 — 2027',W/2,y+57,16,500,'center',palette.muted);
+}
+let fontRefresh=0;
+async function refreshFont(){if(!document.fonts)return;const n=++fontRefresh;const sample='2026 곰른정산 올해 가장 사랑했던 베스트 OTP 올해 쓴 곰른 올해의 곰른 올해 가장 사랑했던 포타 2027년에도 사랑해 주시겠습니까? 무조건 YES '+fields.map(([,id])=>document.getElementById(id).value).join(' ');try{await document.fonts.load('30px Jua',sample)}catch{}if(n===fontRefresh&&!issuing&&!issuedPng)draw()}
+form.addEventListener('input',()=>{clearIssued();refreshFont()});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(issuing)return;issuing=true;
+ const issue=form.querySelector('button[type="submit"]'),save=document.getElementById('save');
+ issue.disabled=true;save.disabled=true;issue.textContent='사진 뽑는 중…';status.textContent='랜덤 사진을 뽑고 있습니다.';
+ try{
+  const found=await pickPhoto();await Promise.race([refreshFont(),new Promise(resolve=>setTimeout(resolve,1500))]);draw();issuedPng=canvas.toDataURL('image/png');resultImage.src=issuedPng;result.hidden=false;result.scrollIntoView({behavior:'smooth',block:'start'});
+  status.textContent=found?'영수증이 발급되었습니다.':photoListError?'사진 목록을 가져오지 못해 사진 없이 발급했습니다.':'등록된 사진이 없어 사진 없이 발급되었습니다.';
+  save.disabled=false;
+ }catch(err){result.hidden=false;status.textContent='영수증 발급에 실패했습니다. 다시 시도해 주세요.';
+ }finally{issuing=false;issue.disabled=false;issue.textContent='영수증 발급하기'}
+});
+document.getElementById('save').addEventListener('click',()=>{if(!issuedPng)return;try{const a=document.createElement('a');a.download='2026-gom-receipt.png';a.href=issuedPng;document.body.append(a);a.click();a.remove();status.textContent='이미지가 열리지 않으면 영수증 이미지를 길게 눌러 저장해 주세요.'}catch(err){status.textContent='이미지를 저장하지 못했습니다. 다시 시도해 주세요.'}});
+draw();refreshFont();if(document.fonts)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
