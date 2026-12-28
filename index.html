@@ -155,7 +155,7 @@ function draw(){
  text('2026 — 2027',W/2,y+57,16,500,'center',palette.muted);
 }
 let fontRefresh=0;
-async function refreshFont(){if(!document.fonts)return;const n=++fontRefresh;const sample='2026 곰른정산 올해 가장 사랑했던 베스트 OTP 올해 쓴 곰른 올해의 곰른 올해 가장 사랑했던 포타 2027년에도 사랑해 주시겠습니까? 무조건 YES '+fields.map(([,id])=>document.getElementById(id).value).join(' ');try{await document.fonts.load('30px Jua',sample)}catch{}if(n===fontRefresh&&!issuing&&!issuedPng)draw()}
+async function refreshFont(){if(!document.fonts)return;const n=++fontRefresh;const sample='2026 곰른정산 올해 가장 사랑했던 OTP 올해 쓴 곰른 올해의 베스트 곰른 올해의 베스트 대사 올해 가장 사랑했던 포타 2027년에도 사랑해 주시겠습니까? 무조건 YES '+fields.map(([,id])=>document.getElementById(id).value).join(' ');try{await document.fonts.load('30px Jua',sample)}catch{}if(n===fontRefresh&&!issuing&&!issuedPng)draw()}
 form.addEventListener('input',()=>{clearIssued();refreshFont()});
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(issuing)return;issuing=true;
