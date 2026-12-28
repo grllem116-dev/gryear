@@ -35,10 +35,12 @@ main{max-width:520px}.layout{grid-template-columns:minmax(0,1fr);gap:24px}
 <header><h1>2026 곰른정산</h1><p>YEAR-END RECEIPT</p><div class="theme-picker" aria-label="영수증 색상"><button type="button" class="theme-choice" data-color="pink" aria-pressed="true" aria-label="분홍색"><span aria-hidden="true">♥</span></button><button type="button" class="theme-choice" data-color="sky" aria-pressed="false" aria-label="하늘색"><span aria-hidden="true">♥</span></button></div></header>
 <div class="layout">
 <form class="form" id="form">
-<label class="field"><span>올해 가장 사랑했던 베스트 OTP</span><textarea id="otp" maxlength="160" placeholder="나의 베스트 OTP"></textarea></label>
+<label class="field"><span>올해 가장 사랑했던 OTP</span><textarea id="otp" maxlength="160" placeholder="나의 최애 OTP"></textarea></label>
 <label class="field"><span>올해 쓴 곰른</span><textarea id="written" maxlength="250" placeholder="올해 쓴 작품 또는 편수"></textarea></label>
-<label class="field"><span>올해의 곰른</span><textarea id="gom" maxlength="250" placeholder="올해의 곰른"></textarea></label>
+<label class="field"><span>올해의 베스트 곰른</span><textarea id="gom" maxlength="250" placeholder="올해의 베스트 곰른"></textarea></label>
+<label class="field"><span>올해의 베스트 대사</span><textarea id="line" maxlength="250" placeholder="기억에 남는 대사"></textarea></label>
 <label class="field"><span>올해 가장 사랑했던 포타</span><textarea id="pota" maxlength="250" placeholder="작품명 또는 작가명"></textarea></label>
+<label class="field"><span>올해 가장 사랑했던 연성</span><textarea id="fanwork" maxlength="250" placeholder="가장 사랑했던 연성"></textarea></label>
 <fieldset class="choices"><legend>2027년에도 사랑해 주시겠습니까?</legend><div class="options"><label><input type="radio" name="love" value="YES" checked><span>YES</span></label><label><input type="radio" name="love" value="무조건 YES"><span>무조건 YES</span></label></div></fieldset>
 <button type="submit">영수증 발급하기</button>
 </form>
@@ -51,7 +53,7 @@ main{max-width:520px}.layout{grid-template-columns:minmax(0,1fr);gap:24px}
 </main>
 <script>
 const canvas=document.getElementById('receipt'),ctx=canvas.getContext('2d');
-const fields=[['올해 가장 사랑했던 베스트 OTP','otp'],['올해 쓴 곰른','written'],['올해의 곰른','gom'],['올해 가장 사랑했던 포타','pota']];
+const fields=[["올해 가장 사랑했던 OTP","otp"],["올해 쓴 곰른","written"],["올해의 베스트 곰른","gom"],["올해의 베스트 대사","line"],["올해 가장 사랑했던 포타","pota"],["올해 가장 사랑했던 연성","fanwork"]];
 const form=document.getElementById('form'),status=document.getElementById('status'),result=document.getElementById('preview'),resultImage=document.getElementById('receipt-image');
 let issuedPng='';
 function clearIssued(){result.hidden=true;issuedPng='';document.getElementById('save').disabled=true;status.textContent=''}
@@ -155,7 +157,7 @@ function draw(){
  text('2026 — 2027',W/2,y+57,16,500,'center',palette.muted);
 }
 let fontRefresh=0;
-async function refreshFont(){if(!document.fonts)return;const n=++fontRefresh;const sample='2026 곰른정산 올해 가장 사랑했던 OTP 올해 쓴 곰른 올해의 베스트 곰른 올해의 베스트 대사 올해 가장 사랑했던 포타 2027년에도 사랑해 주시겠습니까? 무조건 YES '+fields.map(([,id])=>document.getElementById(id).value).join(' ');try{await document.fonts.load('30px Jua',sample)}catch{}if(n===fontRefresh&&!issuing&&!issuedPng)draw()}
+async function refreshFont(){if(!document.fonts)return;const n=++fontRefresh;const sample='2026 곰른정산 올해 가장 사랑했던 OTP 올해 쓴 곰른 올해의 베스트 곰른 올해의 베스트 대사 올해 가장 사랑했던 포타 올해 가장 사랑했던 연성 2027년에도 사랑해 주시겠습니까? 무조건 YES '+fields.map(([,id])=>document.getElementById(id).value).join(' ');try{await document.fonts.load('30px Jua',sample)}catch{}if(n===fontRefresh&&!issuing&&!issuedPng)draw()}
 form.addEventListener('input',()=>{clearIssued();refreshFont()});
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(issuing)return;issuing=true;
